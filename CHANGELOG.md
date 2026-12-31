@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- Second reading passage `DR-P02` ("The Forest That Stands in the Sea"):
+  an original passage on how mangroves breathe in airless tidal mud, handle
+  salt, shelter young fish and crabs, blunt waves, and store carbon, with 5
+  linked questions (main idea, detail ×2, vocabulary-in-context, inference)
+  spread across answer positions and difficulty tags. Validated by the
+  existing `validate_passages` health check; 1 new test in
+  `tests/test_passage.py` locks its ids, difficulty mix, and answer spread.
 - `stats` now prints per-subject aggregate rows after the topic rows: each
   subject's correct/attempted count, accuracy, and average seconds per
   question over timed attempts ("-" when a subject has no timed data).

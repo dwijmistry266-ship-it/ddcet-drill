@@ -67,8 +67,9 @@ dumping a traceback; an interrupted session is never logged.
 
 ## Reading comprehension
 
-`ddcet-drill passage` prints a passage (e.g. `DR-P01`, "The Waggle Dance"),
-then asks its linked questions with the usual +2 / −0.5 / E marking. Use
+`ddcet-drill passage` prints a passage (e.g. `DR-P01`, "The Waggle Dance",
+or `DR-P02`, "The Forest That Stands in the Sea"), then asks its linked
+questions with the usual +2 / −0.5 / E marking. Use
 `--id` to pick a specific passage or `--seed` for a reproducible pick;
 `--shuffle-options` works here too. Passages live in
 `src/ddcet_drill/data/passages.json` — add more following the same schema

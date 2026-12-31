@@ -45,6 +45,23 @@ def test_passage_questions_do_not_mutate_source():
     assert all("passage_id" not in q for q in p["questions"])
 
 
+def test_second_passage_shipped_with_five_linked_questions():
+    passages = {p["id"]: p for p in load_passages()}
+    assert "DR-P02" in passages
+    p = passages["DR-P02"]
+    assert p["title"] == "The Forest That Stands in the Sea"
+    assert [q["id"] for q in p["questions"]] == [
+        f"DR-P02-Q{i}" for i in range(1, 6)]
+    assert {q["difficulty"] for q in p["questions"]} == {
+        "easy", "medium", "hard"}
+    # Answer positions are spread out, not all in one slot.
+    assert len({q["answer"] for q in p["questions"]}) >= 3
+    for q in passage_questions(p):
+        assert q["subject"] == "english"
+        assert q["topic"] == "reading-comprehension"
+        assert q["passage_id"] == "DR-P02"
+
+
 def test_shipped_passages_validate_clean():
     bank = load_bank()
     problems = validate_passages(load_passages(),
